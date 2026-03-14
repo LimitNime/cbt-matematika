@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathEase — CBT Digital Kecemasan Matematika</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#FDF6EC; --warm:#F5E6D0; --sage:#7A9E7E; --sage-light:#A8C5AC;
+  --sage-dark:#4A7A50; --coral:#E07A5F; --coral-light:#F2A48D;
+  --indigo:#2D3561; --indigo-light:#5C6BC0; --gold:#D4A843;
+  --text:#1A1A2E; --text-muted:#6B7280; --white:#FFFFFF;
+  --shadow:0 4px 24px rgba(45,53,97,0.10); --radius:20px; --radius-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,246,236,0.93);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,168,67,0.18);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--indigo);font-weight:700;cursor:pointer;}
+.nav-logo span{color:var(--coral);}
+.nav-steps{display:flex;gap:6px;}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:var(--warm);border:2px solid var(--sage-light);cursor:pointer;transition:all .3s;}
+.nav-dot.active{background:var(--coral);border-color:var(--coral);}
+.nav-dot.done{background:var(--sage);border-color:var(--sage-dark);}
+.nav-phase{font-size:.78rem;color:var(--text-muted);font-weight:500;background:var(--warm);padding:4px 12px;border-radius:20px;}
+
+/* PATH BADGE */
+.path-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:30px;font-size:.8rem;font-weight:700;margin-bottom:20px;border:2px solid;}
+.path-cemas{background:#FFF0EE;border-color:var(--coral);color:#C0392B;}
+.path-bingung{background:#EEF2FF;border-color:var(--indigo-light);color:var(--indigo);}
+.path-biasa{background:#F0FAF1;border-color:var(--sage);color:var(--sage-dark);}
+.path-pede{background:#FFFBEB;border-color:var(--gold);color:#7A5C00;}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding:80px 24px 40px;max-width:860px;margin:0 auto;}
+.page.active{display:block;animation:fadeUp .45s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* HERO */
+.hero{text-align:center;padding:56px 24px 44px;}
+.hero-badge{display:inline-block;background:var(--warm);border:1px solid var(--gold);color:var(--gold);font-size:.75rem;font-weight:600;letter-spacing:.08em;padding:6px 16px;border-radius:20px;margin-bottom:20px;text-transform:uppercase;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5vw,3rem);line-height:1.2;color:var(--indigo);margin-bottom:18px;}
+.hero h1 em{color:var(--coral);font-style:italic;}
+.hero p{font-size:1rem;color:var(--text-muted);max-width:500px;margin:0 auto 32px;line-height:1.7;}
+.emoji-row{display:flex;justify-content:center;gap:14px;margin-bottom:36px;flex-wrap:wrap;}
+.emoji-bubble{font-size:2.2rem;background:var(--white);border-radius:50%;width:68px;height:68px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);animation:float 3s ease-in-out infinite;}
+.emoji-bubble:nth-child(2){animation-delay:.5s;}.emoji-bubble:nth-child(3){animation-delay:1s;}.emoji-bubble:nth-child(4){animation-delay:1.5s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;margin-bottom:20px;}
+.card-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--indigo);margin-bottom:8px;}
+.card-sub{font-size:.88rem;color:var(--text-muted);margin-bottom:20px;line-height:1.6;}
+
+/* SECTION HEADER */
+.section-header{margin-bottom:28px;}
+.section-header .tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:8px;display:block;}
+.section-header h2{font-family:'Playfair Display',serif;font-size:1.75rem;color:var(--indigo);line-height:1.3;}
+.section-header p{margin-top:10px;color:var(--text-muted);font-size:.92rem;line-height:1.7;}
+
+/* EMOTION PICKER */
+.emotion-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;}
+.emotion-card{background:var(--cream);border:2.5px solid transparent;border-radius:var(--radius-sm);padding:20px 14px;text-align:center;cursor:pointer;transition:all .25s;}
+.emotion-card:hover{border-color:var(--sage-light);background:var(--warm);transform:translateY(-3px);box-shadow:var(--shadow);}
+.emotion-card.selected{border-color:var(--coral);background:#FFF5F2;box-shadow:0 0 0 4px rgba(224,122,95,.12);}
+.emotion-card .emoji{font-size:2.2rem;display:block;margin-bottom:8px;}
+.emotion-card .label{font-size:.88rem;font-weight:600;color:var(--indigo);}
+.emotion-card .desc{font-size:.75rem;color:var(--text-muted);margin-top:4px;}
+
+/* THOUGHT / QUESTION ITEMS */
+.thought-list{display:flex;flex-direction:column;gap:9px;margin-bottom:20px;}
+.thought-item{display:flex;align-items:center;gap:12px;background:var(--cream);border:2px solid transparent;border-radius:var(--radius-sm);padding:14px 18px;cursor:pointer;transition:all .2s;}
+.thought-item:hover{border-color:var(--sage-light);background:var(--warm);}
+.thought-item.selected{border-color:var(--coral);background:#FFF5F2;}
+.thought-icon{font-size:1.4rem;}
+.thought-text{font-size:.9rem;color:var(--text);font-weight:500;flex:1;}
+.thought-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s;flex-shrink:0;}
+.thought-item.selected .thought-check{background:var(--coral);border-color:var(--coral);color:white;}
+
+/* CATEGORY HEADER */
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.cat-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.cat-title{font-weight:700;color:var(--indigo);font-size:.92rem;}
+.cat-sub{font-size:.75rem;color:var(--text-muted);}
+
+/* REFRAME */
+.reframe-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.reframe-row{display:grid;grid-template-columns:1fr 36px 1fr;gap:8px;align-items:center;animation:slideIn .4s ease both;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:translateX(0);}}
+.reframe-old{background:#FFF0EE;border:1.5px solid #F2A48D;border-radius:var(--radius-sm);padding:12px 14px;font-size:.85rem;color:#C0392B;font-weight:500;line-height:1.5;}
+.reframe-arrow{text-align:center;font-size:1.2rem;color:var(--sage);}
+.reframe-new{background:#F0FAF1;border:1.5px solid var(--sage-light);border-radius:var(--radius-sm);padding:12px 14px;font-size:.85rem;color:var(--sage-dark);font-weight:500;line-height:1.5;}
+.reframe-label{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;}
+.label-old{color:var(--coral);}.label-new{color:var(--sage-dark);}
+
+/* QUIZ */
+.level-tabs{display:flex;gap:8px;margin-bottom:18px;}
+.level-tab{flex:1;padding:10px;border-radius:var(--radius-sm);text-align:center;cursor:pointer;border:2px solid var(--warm);transition:all .2s;font-size:.82rem;font-weight:600;color:var(--text-muted);}
+.level-tab.active{border-color:var(--sage);color:var(--sage-dark);background:#F0FAF1;}
+.level-tab .level-icon{font-size:1.3rem;display:block;margin-bottom:3px;}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.quiz-level-badge{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-dark);background:#F0FAF1;padding:4px 12px;border-radius:20px;}
+.quiz-progress-bar{height:6px;background:var(--warm);border-radius:4px;margin-bottom:22px;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--sage),var(--sage-dark));border-radius:4px;transition:width .4s ease;}
+.quiz-question{font-size:1.05rem;font-weight:600;color:var(--indigo);margin-bottom:6px;line-height:1.5;}
+.quiz-context{font-size:.85rem;color:var(--text-muted);margin-bottom:18px;padding:10px 14px;background:var(--warm);border-radius:var(--radius-sm);line-height:1.6;}
+.quiz-options{display:flex;flex-direction:column;gap:9px;}
+.quiz-option{border:2px solid var(--warm);border-radius:var(--radius-sm);padding:13px 18px;cursor:pointer;transition:all .2s;font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:10px;}
+.quiz-option:hover{border-color:var(--sage-light);background:var(--cream);}
+.quiz-option.correct{border-color:var(--sage);background:#F0FAF1;color:var(--sage-dark);}
+.quiz-option.wrong{border-color:var(--coral);background:#FFF5F2;color:#C0392B;}
+.quiz-option.disabled{pointer-events:none;}
+.option-letter{width:26px;height:26px;border-radius:50%;background:var(--warm);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--indigo);}
+.quiz-option.correct .option-letter{background:var(--sage);color:white;}
+.quiz-option.wrong .option-letter{background:var(--coral);color:white;}
+.quiz-feedback{margin-top:14px;padding:12px 16px;border-radius:var(--radius-sm);font-size:.88rem;line-height:1.6;display:none;}
+.quiz-feedback.show{display:block;animation:fadeUp .3s ease;}
+.quiz-feedback.ok{background:#F0FAF1;color:var(--sage-dark);border:1.5px solid var(--sage-light);}
+.quiz-feedback.err{background:#FFF5F2;color:#C0392B;border:1.5px solid var(--coral-light);}
+
+/* MOOD COMPARE */
+.mood-before-after{display:grid;grid-template-columns:1fr 40px 1fr;gap:12px;align-items:center;margin-bottom:24px;}
+.mood-box{background:var(--cream);border-radius:var(--radius-sm);padding:18px;text-align:center;}
+.mood-box .mood-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:8px;}
+.mood-box .mood-emoji{font-size:2.6rem;display:block;margin-bottom:5px;}
+.mood-box .mood-name{font-size:.85rem;font-weight:600;color:var(--indigo);}
+.mood-arrow{text-align:center;font-size:1.8rem;color:var(--sage);}
+
+/* SURVEY */
+.survey-item{margin-bottom:18px;}
+.survey-question{font-size:.92rem;font-weight:600;color:var(--indigo);margin-bottom:9px;line-height:1.5;}
+.survey-scale{display:flex;gap:6px;flex-wrap:wrap;}
+.survey-btn{border:2px solid var(--warm);background:var(--cream);border-radius:30px;padding:7px 16px;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s;color:var(--text);}
+.survey-btn:hover{border-color:var(--sage-light);}
+.survey-btn.active{background:var(--indigo);border-color:var(--indigo);color:white;}
+
+/* CHART */
+.chart-wrap{display:flex;gap:16px;align-items:flex-end;height:160px;margin:20px 0 6px;padding:0 8px;}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.chart-bar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;}
+.chart-bar{width:100%;border-radius:8px 8px 0 0;transition:height .8s cubic-bezier(.34,1.56,.64,1);}
+.chart-label{font-size:.72rem;font-weight:600;color:var(--text-muted);text-align:center;}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+.stat-box{background:var(--cream);border-radius:var(--radius-sm);padding:18px 12px;text-align:center;}
+.stat-box .val{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--indigo);display:block;}
+.stat-box .lbl{font-size:.74rem;color:var(--text-muted);margin-top:3px;}
+
+/* AI-LIKE RESPONSE BOX */
+.ai-box{background:linear-gradient(135deg,#f0f4ff,#f8f0ff);border:1.5px solid #c4b5fd;border-radius:var(--radius-sm);padding:22px;margin-bottom:18px;position:relative;overflow:hidden;}
+.ai-box::before{content:'✦';position:absolute;top:14px;right:16px;font-size:1.1rem;color:#c4b5fd;}
+.ai-box-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo-light);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.ai-box-text{font-size:.93rem;line-height:1.85;color:var(--indigo);}
+.typing-text::after{content:'▋';animation:blink .7s step-end infinite;color:var(--indigo-light);}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* INFO BOXES */
+.info-box{border-radius:var(--radius-sm);padding:14px 18px;font-size:.88rem;line-height:1.7;margin-bottom:16px;}
+.info-box.green{background:#F0FAF1;border:1.5px solid var(--sage-light);color:var(--sage-dark);}
+.info-box.blue{background:#EEF2FF;border:1.5px solid #A5B4FC;color:var(--indigo);}
+.info-box.warm{background:var(--warm);border:1.5px solid var(--gold);color:#7A5C00;}
+.info-box.red{background:#FFF5F2;border:1.5px solid var(--coral-light);color:#C0392B;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:50px;font-size:.92rem;font-weight:600;cursor:pointer;border:none;transition:all .25s;font-family:'DM Sans',sans-serif;}
+.btn-primary{background:var(--coral);color:white;box-shadow:0 4px 16px rgba(224,122,95,.32);}
+.btn-primary:hover{background:#C96848;transform:translateY(-2px);}
+.btn-secondary{background:var(--white);color:var(--indigo);border:2px solid var(--warm);}
+.btn-secondary:hover{border-color:var(--indigo);}
+.btn-sage{background:var(--sage);color:white;box-shadow:0 4px 16px rgba(122,158,126,.32);}
+.btn-sage:hover{background:var(--sage-dark);transform:translateY(-2px);}
+.btn-gold{background:var(--gold);color:white;box-shadow:0 4px 16px rgba(212,168,67,.32);}
+.btn-gold:hover{background:#B8902E;transform:translateY(-2px);}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+
+/* MISC */
+.step-pill{display:inline-flex;align-items:center;gap:8px;background:var(--warm);border-radius:30px;padding:6px 14px;font-size:.78rem;font-weight:600;color:var(--text-muted);margin-bottom:18px;}
+.step-pill .n{width:22px;height:22px;border-radius:50%;background:var(--coral);color:white;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;}
+.divider{height:1px;background:var(--warm);margin:24px 0;}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.tag-chip{font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:20px;background:var(--warm);color:var(--indigo);}
+
+@media(max-width:600px){
+  nav{padding:0 16px;}.page{padding:72px 14px 28px;}.card{padding:22px 16px;}
+  .reframe-row{grid-template-columns:1fr;}.reframe-arrow{transform:rotate(90deg);}
+  .mood-before-after{grid-template-columns:1fr;}.mood-arrow{transform:rotate(90deg);}
+  .stat-grid{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="goPage(0)">Math<span>Ease</span></div>
+  <div class="nav-steps" id="navSteps"></div>
+  <div class="nav-phase" id="navPhase">Beranda</div>
+</nav>
+
+<!-- ══════════════════════════════════
+     PAGE 0 — BERANDA
+══════════════════════════════════ -->
+<div class="page active" id="page-0">
+  <div class="hero">
+    <div class="hero-badge">✦ CBT Digital · Kecemasan Matematika</div>
+    <h1>Belajar Matematika<br>tanpa rasa <em>takut</em></h1>
+    <p>Platform ini membantu kamu mengenali emosi, memahami pikiran, dan belajar matematika dengan lebih percaya diri — sesuai kondisimu hari ini.</p>
+    <div class="emoji-row">
+      <div class="emoji-bubble">😰</div>
+      <div class="emoji-bubble">💭</div>
+      <div class="emoji-bubble">💡</div>
+      <div class="emoji-bubble">🏆</div>
+    </div>
+    <button class="btn btn-primary" onclick="goPage(1)">Mulai Perjalanan →</button>
+  </div>
+  <div class="card">
+    <div class="card-title">Alur belajar yang mengikutimu</div>
+    <div class="card-sub">Setiap siswa berbeda. MathEase menyesuaikan pertanyaan, latihan, dan panduan berdasarkan kondisi emosionalmu hari ini.</div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thought-item" style="pointer-events:none;"><div class="thought-icon">😊</div><div><div class="thought-text">Cek Emosi Awal</div><div style="font-size:.78rem;color:var(--text-muted)">Pilih bagaimana perasaanmu sekarang</div></div></div>
+      <div class="thought-item" style="pointer-events:none;"><div class="thought-icon">💭</div><div><div class="thought-text">Identifikasi Pikiran</div><div style="font-size:.78rem;color:var(--text-muted)">Pertanyaan disesuaikan dengan kondisimu</div></div></div>
+      <div class="thought-item" style="pointer-events:none;"><div class="thought-icon">🔄</div><div><div class="thought-text">CBT Reframing + Analisis Personal</div><div style="font-size:.78rem;color:var(--text-muted)">Ubah pikiran negatif dengan panduan yang personal</div></div></div>
+      <div class="thought-item" style="pointer-events:none;"><div class="thought-icon">✏️</div><div><div class="thought-text">Latihan Matematika</div><div style="font-size:.78rem;color:var(--text-muted)">Soal yang sesuai jalur belajarmu</div></div></div>
+      <div class="thought-item" style="pointer-events:none;"><div class="thought-icon">📊</div><div><div class="thought-text">Refleksi & Progres</div><div style="font-size:.78rem;color:var(--text-muted)">Lihat perubahan emosi dan pencapaianmu</div></div></div>
+    </div>
+  </div>
+  <div class="info-box blue">📚 <strong>Penelitian:</strong> <em>"Integrasi CBT Digital Berbasis Visualisasi Emosi terhadap Kecemasan Matematis dan Motivasi Intrinsik Siswa"</em></div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 1 — CEK EMOSI AWAL
+══════════════════════════════════ -->
+<div class="page" id="page-1">
+  <div class="step-pill"><div class="n">1</div> Langkah 1 dari 6</div>
+  <div class="section-header">
+    <span class="tag">Sadar Emosi · Visualisasi Emosi</span>
+    <h2>Bagaimana perasaanmu sekarang?</h2>
+    <p>Pilih emosi yang paling menggambarkan perasaanmu saat ini sebelum belajar matematika. Tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="card">
+    <div class="emotion-grid" id="emotionGrid">
+      <div class="emotion-card" onclick="selectEmotion(this,'😰','Cemas','Khawatir tidak bisa','cemas')">
+        <span class="emoji">😰</span><div class="label">Cemas</div><div class="desc">Khawatir & takut tidak bisa</div>
+      </div>
+      <div class="emotion-card" onclick="selectEmotion(this,'😕','Bingung','Tidak tahu harus mulai dari mana','bingung')">
+        <span class="emoji">😕</span><div class="label">Bingung</div><div class="desc">Tidak tahu harus mulai dari mana</div>
+      </div>
+      <div class="emotion-card" onclick="selectEmotion(this,'😐','Biasa Saja','Tidak terlalu khawatir','biasa')">
+        <span class="emoji">😐</span><div class="label">Biasa Saja</div><div class="desc">Tidak terlalu khawatir</div>
+      </div>
+      <div class="emotion-card" onclick="selectEmotion(this,'🙂','Percaya Diri','Siap belajar!','pede')">
+        <span class="emoji">🙂</span><div class="label">Percaya Diri</div><div class="desc">Siap dan semangat!</div>
+      </div>
+    </div>
+    <div id="emotionFeedback" style="display:none;">
+      <div class="info-box warm" id="emotionMsg"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goPage(2)">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 2 — IDENTIFIKASI PIKIRAN (DINAMIS)
+══════════════════════════════════ -->
+<div class="page" id="page-2">
+  <div class="step-pill"><div class="n">2</div> Langkah 2 dari 6</div>
+  <div class="section-header">
+    <span class="tag">Identifikasi Pikiran · Cognitive Awareness</span>
+    <h2 id="thoughtPageTitle">Kenali pikiranmu</h2>
+    <p id="thoughtPageDesc">Pilih pernyataan yang sering kamu rasakan.</p>
+  </div>
+  <div id="thoughtPageBadge"></div>
+  <div id="thoughtCardsContainer"></div>
+  <div class="card">
+    <div id="thoughtCount" style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px;padding:10px 14px;background:var(--cream);border-radius:var(--radius-sm);">Pilih minimal 1 pernyataan untuk melanjutkan.</div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPage(1)">← Kembali</button>
+      <button class="btn btn-primary" id="btnThought" onclick="goPage(3)" style="opacity:.5;pointer-events:none;">Analisis & Ubah Pikiran ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 3 — CBT REFRAMING (DINAMIS)
+══════════════════════════════════ -->
+<div class="page" id="page-3">
+  <div class="step-pill"><div class="n">3</div> Langkah 3 dari 6</div>
+  <div class="section-header">
+    <span class="tag">Ubah Pikiran · CBT Reframing</span>
+    <h2>Memahami & mengubah cara pandangmu</h2>
+    <p>Berdasarkan pikiranmu, berikut analisis dan panduan reframing yang personal untukmu.</p>
+  </div>
+
+  <!-- AI-LIKE ANALYSIS BOX -->
+  <div class="card">
+    <div class="ai-box">
+      <div class="ai-box-label">🧠 Analisis Pola Pikiranmu</div>
+      <div class="ai-box-text" id="aiAnalysisText"></div>
+    </div>
+    <div class="info-box green" id="aiNormText"></div>
+    <div class="info-box blue" id="aiTipsText"></div>
+  </div>
+
+  <!-- REFRAME TABLE -->
+  <div class="card">
+    <div style="display:grid;grid-template-columns:1fr 36px 1fr;gap:8px;margin-bottom:8px;">
+      <div class="reframe-label label-old">Pikiran Lama</div><div></div>
+      <div class="reframe-label label-new">Pikiran Baru ✨</div>
+    </div>
+    <div class="reframe-grid" id="reframeGrid"></div>
+    <div class="divider"></div>
+    <div class="info-box warm" id="reframeClosing"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPage(2)">← Kembali</button>
+      <button class="btn btn-primary" onclick="goPage(4)">Lanjut: Latihan Matematika →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 4 — LATIHAN MATEMATIKA (DINAMIS)
+══════════════════════════════════ -->
+<div class="page" id="page-4">
+  <div class="step-pill"><div class="n">4</div> Langkah 4 dari 6</div>
+  <div class="section-header">
+    <span class="tag">Latihan · Bangun Kepercayaan Diri</span>
+    <h2 id="quizPageTitle">Waktunya berlatih!</h2>
+    <p id="quizPageDesc">Kerjakan soal berikut. Tidak perlu langsung sempurna — yang penting mencoba.</p>
+  </div>
+  <div class="card">
+    <div class="level-tabs">
+      <div class="level-tab active" id="tab1" onclick="setLevel(1)"><span class="level-icon">⭐</span>Level 1<br><small>Mudah</small></div>
+      <div class="level-tab" id="tab2" onclick="setLevel(2)"><span class="level-icon">⭐⭐</span>Level 2<br><small>Sedang</small></div>
+      <div class="level-tab" id="tab3" onclick="setLevel(3)"><span class="level-icon">⭐⭐⭐</span>Level 3<br><small>Tantangan</small></div>
+    </div>
+    <div class="quiz-header">
+      <div class="quiz-level-badge" id="quizLevelLabel">Level 1</div>
+      <div style="font-size:.8rem;color:var(--text-muted);" id="quizCounter">Soal 1 dari 3</div>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizFill" style="width:0%"></div></div>
+    <div id="quizArea"></div>
+    <div class="btn-row" id="quizNavRow" style="display:none;">
+      <button class="btn btn-sage" onclick="nextQuestion()">Soal Berikutnya →</button>
+    </div>
+  </div>
+  <div class="card" id="quizResult" style="display:none;">
+    <div style="text-align:center;padding:8px 0;">
+      <div style="font-size:3rem;margin-bottom:10px;">🎉</div>
+      <div class="card-title">Selesai!</div>
+      <div class="card-sub" id="quizResultMsg"></div>
+      <div class="stat-grid" style="margin-top:18px;">
+        <div class="stat-box"><span class="val" id="resCorrect">0</span><div class="lbl">Benar</div></div>
+        <div class="stat-box"><span class="val" id="resTotal">0</span><div class="lbl">Total</div></div>
+        <div class="stat-box"><span class="val" id="resScore">0%</span><div class="lbl">Skor</div></div>
+      </div>
+      <div class="btn-row" style="justify-content:center;margin-top:16px;">
+        <button class="btn btn-secondary" onclick="resetQuiz()">Coba Lagi</button>
+        <button class="btn btn-primary" onclick="goPage(5)">Lanjut: Refleksi →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 5 — REFLEKSI EMOSI
+══════════════════════════════════ -->
+<div class="page" id="page-5">
+  <div class="step-pill"><div class="n">5</div> Langkah 5 dari 6</div>
+  <div class="section-header">
+    <span class="tag">Refleksi Emosi · Perubahan Perasaan</span>
+    <h2>Bagaimana perasaanmu sekarang?</h2>
+    <p>Setelah berlatih, apakah ada perubahan dalam dirimu? Mari amati bersama.</p>
+  </div>
+  <div class="card">
+    <div class="mood-before-after">
+      <div class="mood-box"><div class="mood-label">Sebelum Belajar</div><span class="mood-emoji" id="moodBefore">—</span><div class="mood-name" id="moodBeforeName">—</div></div>
+      <div class="mood-arrow">→</div>
+      <div class="mood-box"><div class="mood-label">Sesudah Belajar</div><span class="mood-emoji" id="moodAfter">?</span><div class="mood-name" id="moodAfterName">Pilih di bawah</div></div>
+    </div>
+    <div class="emotion-grid" id="emotionGridAfter">
+      <div class="emotion-card" onclick="selectEmotionAfter(this,'😰','Masih Cemas')"><span class="emoji">😰</span><div class="label">Masih Cemas</div></div>
+      <div class="emotion-card" onclick="selectEmotionAfter(this,'😌','Lebih Tenang')"><span class="emoji">😌</span><div class="label">Lebih Tenang</div></div>
+      <div class="emotion-card" onclick="selectEmotionAfter(this,'🙂','Percaya Diri')"><span class="emoji">🙂</span><div class="label">Percaya Diri</div></div>
+      <div class="emotion-card" onclick="selectEmotionAfter(this,'😄','Senang & Semangat')"><span class="emoji">😄</span><div class="label">Senang & Semangat</div></div>
+    </div>
+    <div id="reflectionFeedback" style="display:none;">
+      <div class="info-box green" id="reflectionMsg"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goPage(4)">← Kembali</button>
+        <button class="btn btn-primary" onclick="goPage(6)">Lanjut: Motivasi →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 6 — MOTIVASI INTRINSIK (DINAMIS)
+══════════════════════════════════ -->
+<div class="page" id="page-6">
+  <div class="step-pill"><div class="n">6</div> Langkah 6 dari 6</div>
+  <div class="section-header">
+    <span class="tag">Motivasi Intrinsik · Self-Assessment</span>
+    <h2 id="surveyTitle">Seberapa termotivasi kamu?</h2>
+    <p id="surveyDesc">Jawab dengan jujur. Ini membantu mengukur motivasi belajar matematikamu.</p>
+  </div>
+  <div class="card">
+    <div id="surveyList"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPage(5)">← Kembali</button>
+      <button class="btn btn-primary" id="btnSurvey" onclick="goPage(7)" style="opacity:.5;pointer-events:none;">Lihat Progres Saya →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 7 — PROGRESS
+══════════════════════════════════ -->
+<div class="page" id="page-7">
+  <div class="section-header">
+    <span class="tag">📊 Progres & Visualisasi Emosi</span>
+    <h2>Perjalananmu hari ini</h2>
+    <p>Lihat bagaimana emosi dan kepercayaan dirimu berkembang.</p>
+  </div>
+  <div class="card">
+    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--indigo);margin-bottom:14px;">Ringkasan Sesi</div>
+    <div class="stat-grid" id="finalStats"></div>
+    <div class="divider"></div>
+    <div style="font-weight:600;color:var(--indigo);margin-bottom:4px;">Perubahan Level Emosi</div>
+    <div style="font-size:.78rem;color:var(--text-muted);">1 = Sangat Cemas → 4 = Sangat Percaya Diri</div>
+    <div class="chart-wrap" id="emotionChart"></div>
+    <div style="display:flex;justify-content:space-around;font-size:.72rem;color:var(--text-muted);margin-bottom:22px;"><span>Sebelum Belajar</span><span>Sesudah Belajar</span></div>
+    <div class="divider"></div>
+    <div style="font-weight:600;color:var(--indigo);margin-bottom:12px;">✉️ Pesan untuk Kamu</div>
+    <div class="ai-box" id="finalAiBox">
+      <div class="ai-box-label">💌 Refleksi Perjalananmu</div>
+      <div class="ai-box-text" id="finalAiText"></div>
+    </div>
+    <div class="info-box green" id="finalMsg"></div>
+    <div class="info-box warm" id="finalTip"></div>
+    <div class="tag-row" style="margin-bottom:20px;">
+      <div class="tag-chip">✅ Emosi Dikenali</div>
+      <div class="tag-chip" id="tagPath"></div>
+      <div class="tag-chip">🔄 CBT Reframing</div>
+      <div class="tag-chip">✏️ Soal Dikerjakan</div>
+      <div class="tag-chip">📈 Motivasi Diukur</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="restartAll()">🔁 Mulai Sesi Baru</button>
+      <button class="btn btn-primary" onclick="goPage(0)">🏠 Beranda</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+const state = {
+  emotionBefore: null, emotionBeforeName: null, emotionPath: null,
+  emotionAfter: null, emotionAfterName: null,
+  thoughts: [], quizCorrect: 0, quizTotal: 0, quizLevel: 1,
+  surveyAnswers: {}, currentPage: 0
+};
+
+const pagePhases = ['Beranda','Cek Emosi','Identifikasi Pikiran','CBT Reframing','Latihan','Refleksi Emosi','Motivasi','Progres'];
+const emotionLevel = {'😰':1,'😕':1,'😐':2,'🙂':3,'😌':3,'😄':4};
+
+// ══════════════════════════════════════════════════════
+// BRANCHING DATA — 4 JALUR
+// ══════════════════════════════════════════════════════
+const branchData = {
+
+  // ─── JALUR CEMAS ───────────────────────────────────
+  cemas: {
+    emotionMsg: '😌 Tidak apa-apa merasa cemas. Itu tanda bahwa kamu peduli pada dirimu sendiri. Kita akan pelan-pelan memahami dan mengatasi rasa itu bersama-sama.',
+    thoughtTitle: 'Apa yang membuatmu cemas?',
+    thoughtDesc: 'Kamu memilih merasa cemas. Pilih pikiran yang sering muncul dan membuatmu merasa seperti itu. Kita akan menghadapinya bersama.',
+    thoughtCategories: [
+      {
+        icon:'🧠', color:'#FFF0EE', title:'Pikiran tentang Kemampuanmu', sub:'Apa yang kamu yakini tentang dirimu?',
+        items:[
+          {icon:'😞', text:'"Aku memang tidak pintar matematika."'},
+          {icon:'😓', text:'"Aku pasti akan salah dan mengecewakan."'},
+          {icon:'🤯', text:'"Otakku tidak cocok untuk angka dan rumus."'},
+          {icon:'😔', text:'"Tidak peduli seberapa keras aku belajar, hasilnya tetap buruk."'},
+        ]
+      },
+      {
+        icon:'😨', color:'#FFF5F2', title:'Pikiran saat Menghadapi Soal', sub:'Apa yang terjadi ketika kamu melihat soal?',
+        items:[
+          {icon:'😶', text:'"Pikiranku langsung kosong saat melihat soal."'},
+          {icon:'😵', text:'"Aku panik dan tidak bisa berpikir jernih."'},
+          {icon:'🏳️', text:'"Lebih baik tidak mencoba daripada terlihat bodoh."'},
+          {icon:'⏰', text:'"Waktu tidak akan cukup dan aku pasti gagal."'},
+        ]
+      },
+      {
+        icon:'👥', color:'#EEF2FF', title:'Pikiran tentang Penilaian Orang Lain', sub:'Apa yang kamu khawatirkan dari sekitarmu?',
+        items:[
+          {icon:'🫣', text:'"Aku sangat takut jika diminta menjawab di depan kelas."'},
+          {icon:'😰', text:'"Teman-teman pasti menertawakan kalau aku salah."'},
+          {icon:'😟', text:'"Guru pasti kecewa melihat hasil pekerjaanku."'},
+        ]
+      }
+    ],
+    analysis: (thoughts) => {
+      const hasSelf = thoughts.some(t=>t.category==='0');
+      const hasSoal = thoughts.some(t=>t.category==='1');
+      const hasSosial = thoughts.some(t=>t.category==='2');
+      let txt = 'Dari yang kamu pilih, aku bisa melihat bahwa ';
+      const parts = [];
+      if(hasSelf) parts.push('kamu cukup keras pada diri sendiri — kamu meragukan kemampuanmu sebelum benar-benar mencoba');
+      if(hasSoal) parts.push('ada ketegangan fisik yang muncul saat berhadapan dengan soal, seperti pikiran yang blank atau panik');
+      if(hasSosial) parts.push('kamu sangat memikirkan bagaimana orang lain menilaimu, yang menambah beban ekstra');
+      if(parts.length===0) parts.push('kamu sedang mengalami kecemasan yang nyata terhadap matematika');
+      txt += parts.join(', dan ') + '. Ini adalah pola yang sangat umum dan bisa diubah. 💙';
+      return txt;
+    },
+    norm: '🤝 Kamu tidak sendirian. Penelitian menunjukkan bahwa lebih dari 60% siswa pernah merasakan kecemasan matematika. Apa yang kamu rasakan itu nyata, valid, dan — yang terpenting — bisa diatasi.',
+    tips: `💡 <strong>Tiga langkah kecil untuk mulai:</strong><br>
+① Tarik napas dalam 4 hitungan sebelum membaca soal<br>
+② Mulai dari bagian soal yang kamu <em>tahu</em> dulu, bukan yang paling susah<br>
+③ Ingatkan diri: "Salah itu wajar. Aku sedang belajar."`,
+    reframeMap: {
+      '"Aku memang tidak pintar matematika."': 'Aku belum mahir matematika — dan itu bisa berubah dengan latihan yang tepat.',
+      '"Aku pasti akan salah dan mengecewakan."': 'Aku sedang belajar. Salah adalah bukti bahwa aku sedang berproses.',
+      '"Otakku tidak cocok untuk angka dan rumus."': 'Otak manusia sangat plastis. Dengan pendekatan yang tepat, siapapun bisa memahami matematika.',
+      '"Tidak peduli seberapa keras aku belajar, hasilnya tetap buruk."': 'Setiap usaha yang aku lakukan membangun fondasi — hasilnya butuh waktu, tapi pasti ada.',
+      '"Pikiranku langsung kosong saat melihat soal."': 'Itu respons stres yang normal. Aku bisa latih dengan menarik napas dan mulai dari yang aku tahu.',
+      '"Aku panik dan tidak bisa berpikir jernih."': 'Panik bisa diminimalisir dengan latihan. Satu langkah kecil sudah cukup untuk memulai.',
+      '"Lebih baik tidak mencoba daripada terlihat bodoh."': 'Mencoba dan salah jauh lebih berani daripada diam. Keberanian itu yang orang lain kagumi.',
+      '"Waktu tidak akan cukup dan aku pasti gagal."': 'Aku akan kerjakan semampu yang aku bisa. Satu soal yang selesai sudah sebuah pencapaian.',
+      '"Aku sangat takut jika diminta menjawab di depan kelas."': 'Menjawab bukan tentang benar atau salah — tapi tentang keberanian untuk mencoba.',
+      '"Teman-teman pasti menertawakan kalau aku salah."': 'Teman yang baik justru menghargai keberanian. Dan salah pun, itu ceritaku sendiri.',
+      '"Guru pasti kecewa melihat hasil pekerjaanku."': 'Guru ingin melihat usahaku, bukan hanya nilai. Mereka ada untuk membantuku berkembang.',
+    },
+    closing: '💛 Menghadapi kecemasan butuh keberanian. Dengan memilih untuk mencoba hari ini, kamu sudah membuktikan bahwa kamu lebih kuat dari rasa takutmu.',
+    quizTitle: 'Mulai pelan-pelan, ya!',
+    quizDesc: 'Tidak perlu langsung sempurna. Level 1 dirancang untuk membangun rasa percaya diri. Kerjakan satu soal dulu — itu sudah luar biasa.',
+    surveyTitle: 'Bagaimana motivasimu sekarang?',
+    surveyDesc: 'Setelah melewati proses tadi, bagaimana perasaan dan motivasimu? Jawab dengan jujur.',
+    surveyQuestions: [
+      'Setelah latihan tadi, aku merasa sedikit lebih yakin bisa mengerjakan soal matematika.',
+      'Aku mau mencoba mengerjakan soal matematika lagi meskipun masih sedikit takut.',
+      'Aku merasa usahaku hari ini — walau kecil — tetap berarti.',
+      'Aku ingin belajar cara mengelola rasa cemas ini lebih jauh.',
+      'Aku merasa proses ini membantu aku memahami diri sendiri.',
+    ],
+  },
+
+  // ─── JALUR BINGUNG ─────────────────────────────────
+  bingung: {
+    emotionMsg: '🤔 Bingung itu wajar! Itu tandanya kamu mau memahami sesuatu, tapi belum menemukan jalan yang tepat. Kita cari tahu bersama-sama, ya.',
+    thoughtTitle: 'Di mana letak kebingunganmu?',
+    thoughtDesc: 'Kamu merasa bingung. Pilih pernyataan yang paling menggambarkan kebingungan yang kamu rasakan saat belajar matematika.',
+    thoughtCategories: [
+      {
+        icon:'📚', color:'#EEF2FF', title:'Kebingungan pada Materi', sub:'Bagian mana yang terasa membingungkan?',
+        items:[
+          {icon:'❓', text:'"Aku tidak tahu harus mulai dari mana ketika melihat soal."'},
+          {icon:'🔄', text:'"Aku mengerti saat guru menjelaskan, tapi lupa saat mengerjakan sendiri."'},
+          {icon:'😵‍💫', text:'"Terlalu banyak rumus dan aku tidak tahu mana yang harus dipakai."'},
+          {icon:'🔢', text:'"Aku tidak mengerti mengapa langkah-langkah ini harus begini."'},
+        ]
+      },
+      {
+        icon:'💭', color:'#F0FAF1', title:'Kebingungan tentang Cara Belajar', sub:'Apakah cara belajarmu terasa kurang cocok?',
+        items:[
+          {icon:'📖', text:'"Aku sudah baca berulang kali tapi tetap tidak paham."'},
+          {icon:'🙋', text:'"Aku malu bertanya karena takut dianggap tidak paham."'},
+          {icon:'🤷', text:'"Aku tidak tahu apakah cara belajarku sudah benar atau salah."'},
+          {icon:'😴', text:'"Matematika terasa abstrak dan sulit aku bayangkan dalam kehidupan nyata."'},
+        ]
+      }
+    ],
+    analysis: (thoughts) => {
+      const hasMateri = thoughts.some(t=>t.category==='0');
+      const hasCara = thoughts.some(t=>t.category==='1');
+      let txt = 'Kebingunganmu punya pola yang jelas: ';
+      if(hasMateri && hasCara) txt += 'kamu mengalami kesulitan memahami konten materi sekaligus belum menemukan strategi belajar yang cocok untukmu. Dua hal ini saling mempengaruhi, dan keduanya bisa diperbaiki secara bersamaan.';
+      else if(hasMateri) txt += 'kebingunganmu lebih ke arah memahami konsep dan langkah-langkah dalam soal. Ini sering terjadi karena fondasi konsep yang belum terhubung — bukan karena kamu tidak mampu.';
+      else if(hasCara) txt += 'kamu sebenarnya mungkin sudah cukup paham materinya, tapi strategi belajarmu belum menemukan bentuk yang tepat untukmu. Setiap orang punya cara belajar yang berbeda.';
+      else txt += 'ada beberapa hal yang terasa belum jelas dan itu membuat proses belajar terasa lebih berat dari seharusnya.';
+      return txt + ' 💙';
+    },
+    norm: '💡 Bingung bukan berarti bodoh. Bingung berarti otakmu sedang aktif mencari pemahaman yang lebih dalam. Ilmuwan terhebat sekalipun sering merasa bingung — itu bagian dari proses!',
+    tips: `🗺️ <strong>Strategi untuk mengatasi kebingungan:</strong><br>
+① Tulis apa yang <em>sudah</em> kamu pahami dulu, baru identifikasi bagian yang belum<br>
+② Coba gambar atau visualisasikan soalnya — otak lebih mudah memproses gambar<br>
+③ Jangan ragu bertanya! Bertanya adalah tanda kecerdasan, bukan kelemahan`,
+    reframeMap: {
+      '"Aku tidak tahu harus mulai dari mana ketika melihat soal."': 'Aku bisa mulai dari mengidentifikasi apa yang diketahui dulu, lalu apa yang ditanyakan.',
+      '"Aku mengerti saat guru menjelaskan, tapi lupa saat mengerjakan sendiri."': 'Itu normal! Aku perlu lebih banyak latihan mandiri untuk mengendapkan pemahamanku.',
+      '"Terlalu banyak rumus dan aku tidak tahu mana yang harus dipakai."': 'Aku tidak perlu hafal semua rumus — aku perlu mengerti kapan dan mengapa rumus itu digunakan.',
+      '"Aku tidak mengerti mengapa langkah-langkah ini harus begini."': 'Pertanyaan "mengapa" itu justru tanda aku berpikir kritis. Aku bisa mencari penjelasan yang lebih dalam.',
+      '"Aku sudah baca berulang kali tapi tetap tidak paham."': 'Membaca berulang mungkin bukan cara terbaikku. Aku bisa coba menjelaskan kembali dengan kata-kataku sendiri.',
+      '"Aku malu bertanya karena takut dianggap tidak paham."': 'Bertanya adalah tindakan cerdas. Setiap pertanyaanku membantuku — dan mungkin juga teman-teman lain yang punya pertanyaan sama.',
+      '"Aku tidak tahu apakah cara belajarku sudah benar atau salah."': 'Aku bisa bereksperimen dengan cara belajar yang berbeda dan lihat mana yang paling cocok untukku.',
+      '"Matematika terasa abstrak dan sulit aku bayangkan dalam kehidupan nyata."': 'Matematika ada di mana-mana! Belanja, masak, desain — semua pakai matematika tanpa kita sadari.',
+    },
+    closing: '🌟 Kebingunganmu hari ini adalah benih pemahaman yang sedang tumbuh. Setiap "aku belum paham" yang jujur mengantarmu lebih dekat ke "aku mengerti!"',
+    quizTitle: 'Mari eksplorasi bersama!',
+    quizDesc: 'Soal-soal ini disertai petunjuk langkah demi langkah. Fokus pada prosesnya, bukan hanya jawabannya.',
+    surveyTitle: 'Seberapa jelas pemahamanmu sekarang?',
+    surveyDesc: 'Setelah latihan, apakah ada yang terasa lebih jelas? Jawab dengan jujur.',
+    surveyQuestions: [
+      'Setelah berlatih, aku merasa sedikit lebih paham tentang cara mengerjakan soal.',
+      'Aku menemukan setidaknya satu langkah dalam soal yang aku mengerti.',
+      'Aku mau mencoba bertanya atau mencari penjelasan lebih lanjut.',
+      'Aku merasa kebingunganku mulai sedikit berkurang.',
+      'Aku ingin terus berlatih sampai benar-benar paham.',
+    ],
+  },
+
+  // ─── JALUR BIASA ───────────────────────────────────
+  biasa: {
+    emotionMsg: '👍 Netral itu baik! Artinya kamu dalam kondisi stabil dan siap menerima hal-hal baru. Mari kita manfaatkan kondisi ini sebaik mungkin!',
+    thoughtTitle: 'Apa yang ada di pikiranmu?',
+    thoughtDesc: 'Kamu dalam kondisi netral — tidak terlalu cemas, tapi mungkin ada beberapa hal yang masih mengganjal. Pilih yang paling terasa.',
+    thoughtCategories: [
+      {
+        icon:'⚡', color:'#FFFBEB', title:'Tentang Motivasi Belajar', sub:'Apa yang kamu rasakan tentang semangat belajarmu?',
+        items:[
+          {icon:'😑', text:'"Aku belajar matematika karena terpaksa, bukan karena mau."'},
+          {icon:'🤷', text:'"Aku tidak tahu apa tujuanku belajar matematika."'},
+          {icon:'💤', text:'"Matematika tidak menarik buatku."'},
+          {icon:'🎯', text:'"Aku belajar hanya untuk nilai, bukan untuk benar-benar paham."'},
+        ]
+      },
+      {
+        icon:'🚀', color:'#F0FAF1', title:'Tentang Potensi yang Belum Tergali', sub:'Apa yang mungkin menghalangimu berkembang lebih?',
+        items:[
+          {icon:'😌', text:'"Aku cukup puas dengan hasil biasa-biasa saja."'},
+          {icon:'🔒', text:'"Aku belum pernah benar-benar mencoba belajar matematika dengan serius."'},
+          {icon:'💭', text:'"Aku tidak yakin apa yang ingin aku capai dalam matematika."'},
+          {icon:'🌱', text:'"Aku mau berkembang, tapi tidak tahu harus mulai dari mana."'},
+        ]
+      }
+    ],
+    analysis: (thoughts) => {
+      const hasMot = thoughts.some(t=>t.category==='0');
+      const hasPot = thoughts.some(t=>t.category==='1');
+      let txt = 'Kondisi netralmu menyimpan potensi besar: ';
+      if(hasMot && hasPot) txt += 'kamu sedang di titik di mana motivasi intrinsikmu belum sepenuhnya terjaga, dan ada potensi yang belum tergali. Kabar baiknya, kondisi ini adalah titik awal yang sempurna untuk mulai membangun keduanya.';
+      else if(hasMot) txt += 'motivasimu saat ini lebih bersifat ekstrinsik (nilai, paksaan). Menemukan alasan personal yang lebih dalam bisa mengubah pengalaman belajarmu secara drastis.';
+      else if(hasPot) txt += 'kamu sudah cukup stabil, dan ada keinginan untuk berkembang yang menunggu untuk diaktifkan. Langkah kecil yang konsisten bisa membawa perubahan yang luar biasa.';
+      else txt += 'kamu dalam posisi yang baik untuk memulai — stabil dan siap. Ini adalah kondisi terbaik untuk belajar hal baru!';
+      return txt + ' ✨';
+    },
+    norm: '🌟 Kondisi netral itu adalah privilege! Kamu tidak terbebani kecemasan berlebih. Banyak siswa justru ingin berada di posisimu — sekarang tinggal bagaimana kamu memanfaatkan kondisi ini.',
+    tips: `🚀 <strong>Cara memaksimalkan kondisi netralmu:</strong><br>
+① Cari satu hal dalam matematika yang membuatmu penasaran — biarkan rasa ingin tahu jadi motivasimu<br>
+② Tetapkan satu target kecil yang spesifik untuk hari ini<br>
+③ Tantang dirimu satu tingkat lebih tinggi dari biasanya`,
+    reframeMap: {
+      '"Aku belajar matematika karena terpaksa, bukan karena mau."': 'Aku bisa menemukan setidaknya satu hal dalam matematika yang berguna atau menarik buatku.',
+      '"Aku tidak tahu apa tujuanku belajar matematika."': 'Matematika melatih cara berpikirku — kemampuan itu berguna di bidang apapun yang aku pilih.',
+      '"Matematika tidak menarik buatku."': 'Mungkin aku belum menemukan bagian matematika yang cocok dengan minatku. Ada banyak cabang yang menarik!',
+      '"Aku belajar hanya untuk nilai, bukan untuk benar-benar paham."': 'Jika aku benar-benar paham, nilai yang baik akan mengikuti dengan sendirinya.',
+      '"Aku cukup puas dengan hasil biasa-biasa saja."': 'Aku penasaran — apa yang akan terjadi jika aku mencoba satu tingkat lebih serius hari ini?',
+      '"Aku belum pernah benar-benar mencoba belajar matematika dengan serius."': 'Hari ini adalah kesempatan untuk tahu apa yang sebenarnya aku mampu capai.',
+      '"Aku tidak yakin apa yang ingin aku capai dalam matematika."': 'Aku tidak perlu tahu semua tujuanku sekarang — mencoba dengan terbuka sudah cukup.',
+      '"Aku mau berkembang, tapi tidak tahu harus mulai dari mana."': 'Mulai dari satu soal hari ini. Satu langkah kecil adalah awal dari perjalanan besar.',
+    },
+    closing: '💫 Kondisi netral yang kamu miliki hari ini adalah tanah subur untuk berkembang. Kamu sudah punya modal — sekarang tinggal menanam benih dan menyiraminya dengan usaha.',
+    quizTitle: 'Tantang dirimu!',
+    quizDesc: 'Kamu dalam kondisi yang baik untuk belajar. Coba level yang sedikit menantang — lihat seberapa jauh kamu bisa melangkah.',
+    surveyTitle: 'Apakah ada sesuatu yang bergerak?',
+    surveyDesc: 'Setelah sesi ini, apakah ada perubahan kecil dalam cara pandangmu terhadap matematika?',
+    surveyQuestions: [
+      'Setelah sesi ini, aku merasa ada alasan yang lebih personal untuk belajar matematika.',
+      'Aku tertantang untuk mencoba lebih keras dari biasanya.',
+      'Aku menemukan setidaknya satu hal menarik dari matematika hari ini.',
+      'Aku ingin menetapkan target yang lebih spesifik untuk sesi belajar berikutnya.',
+      'Aku merasa sesi ini membuka perspektif baru tentang belajar matematika.',
+    ],
+  },
+
+  // ─── JALUR PERCAYA DIRI ────────────────────────────
+  pede: {
+    emotionMsg: '🌟 Luar biasa! Kepercayaan dirimu adalah modal terbesar. Hari ini kita akan memaksimalkan potensimu dan membantu kamu tumbuh lebih jauh lagi!',
+    thoughtTitle: 'Apa yang bisa kita optimalkan?',
+    thoughtDesc: 'Kamu sudah percaya diri — bagus sekali! Tapi bahkan yang terbaik selalu punya ruang untuk tumbuh. Pilih yang relevan denganmu.',
+    thoughtCategories: [
+      {
+        icon:'🎯', color:'#F0FAF1', title:'Area yang Ingin Kamu Tingkatkan', sub:'Di mana kamu ingin tumbuh lebih jauh?',
+        items:[
+          {icon:'⚡', text:'"Aku ingin bisa mengerjakan soal lebih cepat dan akurat."'},
+          {icon:'🧩', text:'"Aku sering bisa mengerjakan soal rutin, tapi kesulitan soal tidak biasa."'},
+          {icon:'📐', text:'"Ada beberapa topik matematika yang aku masih kurang yakin."'},
+          {icon:'🏆', text:'"Aku ingin bisa menjelaskan matematika ke orang lain dengan mudah."'},
+        ]
+      },
+      {
+        icon:'💡', color:'#FFFBEB', title:'Pola Belajar yang Ingin Dikembangkan', sub:'Bagaimana kamu ingin belajar lebih efektif?',
+        items:[
+          {icon:'🔍', text:'"Aku ingin lebih memahami konsep dasar di balik rumus, bukan sekedar hafalkan."'},
+          {icon:'💪', text:'"Aku ingin memiliki strategi yang lebih sistematis untuk soal sulit."'},
+          {icon:'🤝', text:'"Aku ingin bisa membantu teman-teman yang kesulitan matematika."'},
+          {icon:'🌐', text:'"Aku ingin tahu bagaimana matematika dipakai di dunia nyata dan karir."'},
+        ]
+      }
+    ],
+    analysis: (thoughts) => {
+      const hasArea = thoughts.some(t=>t.category==='0');
+      const hasPola = thoughts.some(t=>t.category==='1');
+      let txt = 'Dari pilihanmu, terlihat bahwa kamu adalah seorang pelajar yang ';
+      if(hasArea && hasPola) txt += 'tidak hanya puas dengan pencapaian sekarang, tapi juga aktif memikirkan bagaimana cara belajar yang lebih efektif. Kombinasi ini adalah ciri pelajar yang akan terus berkembang jauh.';
+      else if(hasArea) txt += 'berorientasi pada target yang spesifik. Kamu tahu persis apa yang ingin ditingkatkan — itu adalah keunggulan besar yang sering kurang dimiliki pelajar lain.';
+      else if(hasPola) txt += 'berpikir tentang proses, bukan hanya hasil. Ingin memahami "mengapa" di balik rumus dan membantu orang lain adalah tanda pemikiran tingkat tinggi.';
+      else txt += 'sudah berada di jalur yang luar biasa. Kepercayaan dirimu adalah fondasi — sekarang tinggal membangun lebih tinggi di atasnya.';
+      return txt + ' 🚀';
+    },
+    norm: '🎖️ Kepercayaan diri yang kamu punya hari ini bukan kebetulan — itu hasil dari usaha dan pembelajaran yang sudah kamu lakukan. Bangga dengan pencapaianmu, dan tetap lapar untuk terus berkembang.',
+    tips: `🏆 <strong>Strategi untuk pelajar percaya diri:</strong><br>
+① Tantang dirimu dengan soal di luar zona nyamanmu — di situlah pertumbuhan terjadi<br>
+② Coba jelaskan konsep yang kamu pahami ke orang lain — itu cara terbaik mengukur pemahamanmu<br>
+③ Eksplorasi aplikasi matematika di bidang yang kamu minati`,
+    reframeMap: {
+      '"Aku ingin bisa mengerjakan soal lebih cepat dan akurat."': 'Kecepatan datang dari pemahaman yang dalam. Aku akan fokus pada memahami, bukan sekedar menghafalkan langkah.',
+      '"Aku sering bisa mengerjakan soal rutin, tapi kesulitan soal tidak biasa."': 'Soal tidak biasa adalah kesempatan terbaik untuk berkembang. Aku bisa melatih pola pikir kreatif.',
+      '"Ada beberapa topik matematika yang aku masih kurang yakin."': 'Mengetahui kelemahanku adalah kekuatan. Aku bisa fokus mengisi celah-celah itu.',
+      '"Aku ingin bisa menjelaskan matematika ke orang lain dengan mudah."': 'Mengajarkan orang lain adalah cara terbaik untuk memperdalam pemahamanku sendiri.',
+      '"Aku ingin lebih memahami konsep dasar di balik rumus, bukan sekedar hafalkan."': 'Ini cara berpikir matematikawan sejati. Memahami "mengapa" membuat segalanya lebih mudah diingat.',
+      '"Aku ingin memiliki strategi yang lebih sistematis untuk soal sulit."': 'Aku bisa mengembangkan framework pribadiku: baca, identifikasi, rencana, kerjakan, cek.',
+      '"Aku ingin bisa membantu teman-teman yang kesulitan matematika."': 'Mengajar adalah hadiah terbaik — untuk temanku dan untuk pemahamanku sendiri.',
+      '"Aku ingin tahu bagaimana matematika dipakai di dunia nyata dan karir."': 'Matematika ada di desain, teknologi, ekonomi, sains — koneksi itu akan membuat belajar jauh lebih bermakna.',
+    },
+    closing: '🚀 Kepercayaan dirimu hari ini adalah aset berharga. Gunakan untuk mendorong batas kemampuanmu lebih jauh — karena kamu tahu, potensimu belum ada batasnya.',
+    quizTitle: 'Siap untuk tantangan?',
+    quizDesc: 'Kamu percaya diri — jadi kita langsung ke soal yang lebih menantang. Tunjukkan kemampuan terbaikmu!',
+    surveyTitle: 'Seberapa jauh kamu ingin berkembang?',
+    surveyDesc: 'Jawab pertanyaan berikut tentang ambisi dan motivasi belajarmu ke depan.',
+    surveyQuestions: [
+      'Aku ingin terus meningkatkan kemampuan matematikaku melebihi apa yang diajarkan di kelas.',
+      'Aku tertantang untuk mengerjakan soal yang lebih sulit dari yang biasa aku kerjakan.',
+      'Aku ingin memahami konsep matematika secara mendalam, bukan hanya untuk ujian.',
+      'Aku ingin berbagi ilmu matematika yang aku punya kepada teman-teman yang membutuhkan.',
+      'Aku merasa matematika bisa membuka peluang besar di masa depanku.',
+    ],
+  }
+};
+
+// ══════════════════════════════════════════════════════
+// QUIZ DATA (3 LEVEL)
+// ══════════════════════════════════════════════════════
+const quizData = {
+  1:[
+    {q:'2 + 3 × 4 = ?',ctx:'💡 Perkalian dikerjakan sebelum penjumlahan.',opts:['20','14','24','10'],ans:1,expl:'3×4=12, lalu 2+12=14. ✅'},
+    {q:'Berapa 25% dari 80?',ctx:'💡 25% = ¼. Bagi 80 dengan 4.',opts:['15','25','20','30'],ans:2,expl:'80÷4=20. ✅'},
+    {q:'Jika x + 5 = 12, maka x = ?',ctx:'💡 Pindahkan 5 ke kanan dengan tanda berlawanan.',opts:['5','6','7','8'],ans:2,expl:'x = 12-5 = 7. ✅'},
+  ],
+  2:[
+    {q:'Tentukan x: 3x − 7 = 14',ctx:'💡 Pindahkan −7 ke kanan, lalu bagi dengan 3.',opts:['5','7','9','3'],ans:1,expl:'3x=21, x=7. ✅'},
+    {q:'Luas persegi dengan sisi 7 cm?',ctx:'💡 Luas persegi = sisi × sisi.',opts:['28 cm²','49 cm²','42 cm²','14 cm²'],ans:1,expl:'7×7=49 cm². ✅'},
+    {q:'Rata-rata dari 5, 8, 12, 15, 10?',ctx:'💡 Jumlahkan semua, bagi dengan banyak data.',opts:['9','10','11','12'],ans:1,expl:'(5+8+12+15+10)÷5=50÷5=10. ✅'},
+  ],
+  3:[
+    {q:'Andi beli 3 buku @Rp15.000 dan 2 pena @Rp3.500. Total?',ctx:'🛒 Hitung total belanja dua jenis barang.',opts:['Rp48.000','Rp52.000','Rp50.000','Rp45.000'],ans:1,expl:'3×15.000=45.000, 2×3.500=7.000, total=Rp52.000. ✅'},
+    {q:'Kolam 12m × 8m diisi air 1,5m. Berapa m³?',ctx:'🏊 Volume = panjang × lebar × tinggi.',opts:['120 m³','144 m³','96 m³','200 m³'],ans:1,expl:'12×8×1,5=144 m³. ✅'},
+    {q:'Sepatu Rp250.000 diskon 30%. Harga setelah diskon?',ctx:'🛍️ Diskon = persentase × harga asli.',opts:['Rp175.000','Rp180.000','Rp200.000','Rp170.000'],ans:0,expl:'Diskon=75.000, harga=250.000-75.000=Rp175.000. ✅'},
+  ]
+};
+
+const emotionLevelMap = {'😰':1,'😕':1,'😐':2,'🙂':3,'😌':3,'😄':4};
+const surveyOpts = ['Sangat Setuju','Setuju','Netral','Tidak Setuju'];
+
+// ══════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+n).classList.add('active');
+  state.currentPage=n; window.scrollTo(0,0); updateNav();
+  if(n===2) buildThoughtPage();
+  if(n===3) buildReframePage();
+  if(n===4) initQuizPage();
+  if(n===5) showMoodBefore();
+  if(n===6) buildSurveyPage();
+  if(n===7) buildProgressPage();
+}
+
+function updateNav(){
+  const steps=document.getElementById('navSteps');
+  steps.innerHTML='';
+  for(let i=0;i<8;i++){
+    const d=document.createElement('div');
+    d.className='nav-dot'+(i===state.currentPage?' active':i<state.currentPage?' done':'');
+    d.onclick=()=>{if(i<=state.currentPage)goPage(i);};
+    d.title=pagePhases[i]; steps.appendChild(d);
+  }
+  document.getElementById('navPhase').textContent=pagePhases[state.currentPage]||'';
+}
+
+// ══════════════════════════════════════════════════════
+// PAGE 1 — EMOTION SELECT
+// ══════════════════════════════════════════════════════
+const emotionMsgs = {
+  cemas:'😌 Tidak apa-apa merasa cemas. Itu tanda bahwa kamu peduli. Kita akan pelan-pelan menghadapinya bersama.',
+  bingung:'🤔 Bingung itu wajar! Bingung berarti kamu sedang aktif mencari pemahaman. Kita cari tahu bersama-sama.',
+  biasa:'👍 Netral itu baik! Artinya kamu stabil dan siap menerima hal baru. Mari maksimalkan kondisi ini!',
+  pede:'🌟 Luar biasa! Kepercayaan dirimu adalah modal terbesar. Mari kita tumbuhkan lebih jauh lagi!'
+};
+
+function selectEmotion(el, emoji, name, desc, path){
+  document.querySelectorAll('#emotionGrid .emotion-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.emotionBefore=emoji; state.emotionBeforeName=name; state.emotionPath=path;
+  document.getElementById('emotionMsg').textContent=emotionMsgs[path];
+  const fb=document.getElementById('emotionFeedback');
+  fb.style.display='block';
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ══════════════════════════════════════════════════════
+// PAGE 2 — THOUGHT PAGE (DYNAMIC)
+// ══════════════════════════════════════════════════════
+function buildThoughtPage(){
+  if(!state.emotionPath) return;
+  state.thoughts=[];
+  const branch=branchData[state.emotionPath];
+  const pathColors={cemas:'path-cemas',bingung:'path-bingung',biasa:'path-biasa',pede:'path-pede'};
+  const pathLabels={cemas:'😰 Jalur: Cemas',bingung:'😕 Jalur: Bingung',biasa:'😐 Jalur: Biasa Saja',pede:'🙂 Jalur: Percaya Diri'};
+
+  document.getElementById('thoughtPageTitle').textContent=branch.thoughtTitle;
+  document.getElementById('thoughtPageDesc').textContent=branch.thoughtDesc;
+  document.getElementById('thoughtPageBadge').innerHTML=`<div class="path-badge ${pathColors[state.emotionPath]}">${pathLabels[state.emotionPath]}</div>`;
+
+  const container=document.getElementById('thoughtCardsContainer');
+  container.innerHTML='';
+  branch.thoughtCategories.forEach((cat,ci)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    // Build header
+    card.innerHTML=`
+      <div class="cat-header">
+        <div class="cat-icon" style="background:${cat.color}">${cat.icon}</div>
+        <div><div class="cat-title">${cat.title}</div><div class="cat-sub">${cat.sub}</div></div>
+      </div>
+      <div class="thought-list" id="thoughtList_${ci}"></div>
+    `;
+    container.appendChild(card);
+    // Build items using DOM (avoids apostrophe-in-onclick issue)
+    const list=card.querySelector(`#thoughtList_${ci}`);
+    cat.items.forEach((item,ii)=>{
+      const div=document.createElement('div');
+      div.className='thought-item';
+      div.innerHTML=`<div class="thought-icon">${item.icon}</div><div class="thought-text">${item.text}</div><div class="thought-check">✓</div>`;
+      div.addEventListener('click', ()=>toggleThought(div, item.text, String(ci)));
+      list.appendChild(div);
+    });
+  });
+
+  document.getElementById('thoughtCount').textContent='Pilih minimal 1 pernyataan untuk melanjutkan.';
+  document.getElementById('btnThought').style.opacity='.5';
+  document.getElementById('btnThought').style.pointerEvents='none';
+}
+
+function toggleThought(el, text, category){
+  el.classList.toggle('selected');
+  if(el.classList.contains('selected')){
+    if(!state.thoughts.find(t=>t.text===text)) state.thoughts.push({text,category});
+  } else {
+    state.thoughts=state.thoughts.filter(t=>t.text!==text);
+  }
+  const btn=document.getElementById('btnThought');
+  const cnt=document.getElementById('thoughtCount');
+  if(state.thoughts.length>0){
+    btn.style.opacity='1'; btn.style.pointerEvents='auto';
+    cnt.innerHTML=`<strong style="color:var(--sage-dark)">✅ ${state.thoughts.length} pernyataan dipilih.</strong> Klik tombol untuk melihat analisis & panduan personal untukmu.`;
+  } else {
+    btn.style.opacity='.5'; btn.style.pointerEvents='none';
+    cnt.textContent='Pilih minimal 1 pernyataan untuk melanjutkan.';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+// PAGE 3 — REFRAME (DYNAMIC + RULE-BASED AI-LIKE)
+// ══════════════════════════════════════════════════════
+function buildReframePage(){
+  if(!state.emotionPath) return;
+  const branch=branchData[state.emotionPath];
+  const thoughts=state.thoughts.length?state.thoughts:[{text:Object.keys(branch.reframeMap)[0],category:'0'}];
+
+  // AI-like analysis with typing effect
+  const analysisEl=document.getElementById('aiAnalysisText');
+  const analysis=branch.analysis(thoughts);
+  typeEffect(analysisEl, analysis, 18);
+
+  document.getElementById('aiNormText').innerHTML=branch.norm;
+  document.getElementById('aiTipsText').innerHTML=branch.tips;
+
+  // Reframe table
+  const grid=document.getElementById('reframeGrid');
+  grid.innerHTML='';
+  thoughts.forEach((t,i)=>{
+    const newT=branch.reframeMap[t.text]||'Aku bisa menghadapi ini satu langkah demi satu langkah.';
+    const row=document.createElement('div');
+    row.className='reframe-row';
+    row.style.animationDelay=(i*.1)+'s';
+    row.innerHTML=`
+      <div class="reframe-old">❌ ${t.text}</div>
+      <div class="reframe-arrow">→</div>
+      <div class="reframe-new">✅ ${newT}</div>
+    `;
+    grid.appendChild(row);
+  });
+
+  document.getElementById('reframeClosing').innerHTML=branch.closing;
+}
+
+// Typing effect for AI-like feel
+function typeEffect(el, text, speed=20){
+  el.textContent='';
+  el.classList.add('typing-text');
+  let i=0;
+  const interval=setInterval(()=>{
+    if(i<text.length){
+      el.textContent+=text[i]; i++;
+    } else {
+      clearInterval(interval);
+      el.classList.remove('typing-text');
+    }
+  },speed);
+}
+
+// ══════════════════════════════════════════════════════
+// PAGE 4 — QUIZ
+// ══════════════════════════════════════════════════════
+let currentQ=0, answered=false, quizCorrectLocal=0;
+
+function initQuizPage(){
+  if(!state.emotionPath) return;
+  const branch=branchData[state.emotionPath];
+  document.getElementById('quizPageTitle').textContent=branch.quizTitle;
+  document.getElementById('quizPageDesc').textContent=branch.quizDesc;
+  // Auto-suggest level based on path
+  const suggestedLevel={cemas:1,bingung:1,biasa:2,pede:2}[state.emotionPath]||1;
+  setLevel(suggestedLevel);
+}
+
+function setLevel(l){
+  state.quizLevel=l;
+  [1,2,3].forEach(i=>{ document.getElementById('tab'+i).className='level-tab'+(i===l?' active':''); });
+  const labels={1:'Level 1 — Mudah',2:'Level 2 — Sedang',3:'Level 3 — Tantangan'};
+  document.getElementById('quizLevelLabel').textContent=labels[l];
+  resetQuiz();
+}
+
+function resetQuiz(){
+  currentQ=0; answered=false; quizCorrectLocal=0;
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizNavRow').style.display='none';
+  document.querySelector('.quiz-progress-bar').style.display='block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const qs=quizData[state.quizLevel];
+  if(currentQ>=qs.length){showQuizResult();return;}
+  answered=false;
+  document.getElementById('quizCounter').textContent=`Soal ${currentQ+1} dari ${qs.length}`;
+  document.getElementById('quizFill').style.width=((currentQ/qs.length)*100)+'%';
+  document.getElementById('quizNavRow').style.display='none';
+  const q=qs[currentQ];
+  document.getElementById('quizArea').innerHTML=`
+    <div class="quiz-question">${q.q}</div>
+    ${q.ctx?`<div class="quiz-context">${q.ctx}</div>`:''}
+    <div class="quiz-options">
+      ${q.opts.map((o,i)=>`
+        <div class="quiz-option" id="qopt${i}" onclick="answerQ(${i},${q.ans})">
+          <div class="option-letter">${String.fromCharCode(65+i)}</div>${o}
+        </div>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qfeedback"></div>
+  `;
+}
+
+function answerQ(chosen,correct){
+  if(answered)return; answered=true;
+  const q=quizData[state.quizLevel][currentQ];
+  document.querySelectorAll('.quiz-option').forEach(o=>o.classList.add('disabled'));
+  document.getElementById('qopt'+correct).classList.add('correct');
+  if(chosen!==correct) document.getElementById('qopt'+chosen).classList.add('wrong');
+  else quizCorrectLocal++;
+  const fb=document.getElementById('qfeedback');
+  fb.className='quiz-feedback show '+(chosen===correct?'ok':'err');
+  fb.textContent=(chosen===correct?'✅ ':'❌ ')+q.expl;
+  if(currentQ<quizData[state.quizLevel].length-1){
+    document.getElementById('quizNavRow').style.display='flex';
+  } else {
+    setTimeout(()=>{state.quizCorrect=quizCorrectLocal;state.quizTotal=quizData[state.quizLevel].length;showQuizResult();},1300);
+  }
+}
+
+function nextQuestion(){currentQ++;renderQuestion();}
+
+function showQuizResult(){
+  state.quizCorrect=quizCorrectLocal;
+  state.quizTotal=quizData[state.quizLevel].length;
+  const pct=Math.round((quizCorrectLocal/state.quizTotal)*100);
+  document.getElementById('quizArea').innerHTML='';
+  document.getElementById('quizNavRow').style.display='none';
+  document.querySelector('.quiz-progress-bar').style.display='none';
+  document.getElementById('resCorrect').textContent=quizCorrectLocal;
+  document.getElementById('resTotal').textContent=state.quizTotal;
+  document.getElementById('resScore').textContent=pct+'%';
+  const msgs={cemas:'Kamu berhasil! Ingat ini saat rasa cemas datang — bukti bahwa kamu mampu.',bingung:'Bagus! Setiap soal yang kamu kerjakan memperjelaskan gambarannya.',biasa:'Tidak buruk! Bayangkan hasilnya kalau kamu benar-benar serius.',pede:'Luar biasa! Ini baru permulaan dari apa yang bisa kamu capai.'};
+  document.getElementById('quizResultMsg').textContent=pct>=70?(msgs[state.emotionPath]||'Kamu berhasil!'):'Tidak apa-apa! Setiap percobaan adalah langkah maju yang berarti.';
+  document.getElementById('quizResult').style.display='block';
+  document.getElementById('quizResult').scrollIntoView({behavior:'smooth'});
+}
+
+// ══════════════════════════════════════════════════════
+// PAGE 5 — EMOTION AFTER
+// ══════════════════════════════════════════════════════
+function showMoodBefore(){
+  document.getElementById('moodBefore').textContent=state.emotionBefore||'😐';
+  document.getElementById('moodBeforeName').textContent=state.emotionBeforeName||'—';
+}
+
+function selectEmotionAfter(el,emoji,name){
+  document.querySelectorAll('#emotionGridAfter .emotion-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.emotionAfter=emoji; state.emotionAfterName=name;
+  document.getElementById('moodAfter').textContent=emoji;
+  document.getElementById('moodAfterName').textContent=name;
+  const lvB=emotionLevelMap[state.emotionBefore]||1;
+  const lvA=emotionLevelMap[emoji]||1;
+  const msgs=[
+    '😌 Tidak apa-apa — belajar itu proses panjang. Kamu sudah sangat berani hari ini hanya dengan mencoba.',
+    '💛 Emosimu stabil. Konsistensi adalah kunci. Terus berlatih dan kamu akan merasakan perbedaannya.',
+    '🌟 Ada perubahan positif yang kamu rasakan! Ini bukan kebetulan — ini hasil dari usahamu hari ini.',
+    '🎉 Perubahan yang luar biasa! Kamu membuktikan bahwa proses CBT ini benar-benar bekerja untukmu!',
+  ];
+  const diff=Math.max(0,Math.min(3,lvA-lvB+1));
+  document.getElementById('reflectionMsg').textContent=msgs[diff];
+  document.getElementById('reflectionFeedback').style.display='block';
+  document.getElementById('reflectionFeedback').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ══════════════════════════════════════════════════════
+// PAGE 6 — SURVEY (DYNAMIC)
+// ══════════════════════════════════════════════════════
+function buildSurveyPage(){
+  if(!state.emotionPath)return;
+  state.surveyAnswers={};
+  const branch=branchData[state.emotionPath];
+  document.getElementById('surveyTitle').textContent=branch.surveyTitle;
+  document.getElementById('surveyDesc').textContent=branch.surveyDesc;
+  const list=document.getElementById('surveyList');
+  list.innerHTML='';
+  branch.surveyQuestions.forEach((q,i)=>{
+    const div=document.createElement('div');
+    div.className='survey-item';
+    div.innerHTML=`
+      <div class="survey-question">${i+1}. ${q}</div>
+      <div class="survey-scale">
+        ${surveyOpts.map((o,j)=>`<button class="survey-btn" onclick="selectSurvey(${i},${j},this)">${o}</button>`).join('')}
+      </div>
+    `;
+    list.appendChild(div);
+  });
+  document.getElementById('btnSurvey').style.opacity='.5';
+  document.getElementById('btnSurvey').style.pointerEvents='none';
+}
+
+function selectSurvey(qi,oi,btn){
+  btn.closest('.survey-scale').querySelectorAll('.survey-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  state.surveyAnswers[qi]=oi;
+  const branch=branchData[state.emotionPath];
+  if(Object.keys(state.surveyAnswers).length===branch.surveyQuestions.length){
+    const s=document.getElementById('btnSurvey');
+    s.style.opacity='1'; s.style.pointerEvents='auto';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+// PAGE 7 — PROGRESS (DYNAMIC)
+// ══════════════════════════════════════════════════════
+function buildProgressPage(){
+  const pct=state.quizTotal?Math.round((state.quizCorrect/state.quizTotal)*100):0;
+  const branch=branchData[state.emotionPath]||branchData.biasa;
+  const surveyVals=Object.values(state.surveyAnswers);
+  const motScore=surveyVals.reduce((a,v)=>a+(3-v),0);
+  const maxMot=(branch.surveyQuestions.length)*3;
+  const motPct=maxMot?Math.round((motScore/maxMot)*100):0;
+
+  document.getElementById('finalStats').innerHTML=`
+    <div class="stat-box"><span class="val">${pct}%</span><div class="lbl">Skor Latihan</div></div>
+    <div class="stat-box"><span class="val">${motPct}%</span><div class="lbl">Motivasi</div></div>
+    <div class="stat-box"><span class="val">Lv.${state.quizLevel}</span><div class="lbl">Level</div></div>
+  `;
+
+  const lvB=emotionLevelMap[state.emotionBefore]||1;
+  const lvA=emotionLevelMap[state.emotionAfter]||lvB;
+  document.getElementById('emotionChart').innerHTML=`
+    <div class="chart-col">
+      <div class="chart-bar-wrap"><div class="chart-bar" style="height:${(lvB/4)*100}%;background:var(--coral-light);"></div></div>
+      <div class="chart-label">${state.emotionBefore||'?'}<br>${state.emotionBeforeName||''}</div>
+    </div>
+    <div class="chart-col">
+      <div class="chart-bar-wrap"><div class="chart-bar" style="height:${(lvA/4)*100}%;background:var(--sage);"></div></div>
+      <div class="chart-label">${state.emotionAfter||'?'}<br>${state.emotionAfterName||''}</div>
+    </div>
+  `;
+
+  // Rule-based personal final message
+  const finalText=generateFinalMessage(state.emotionPath, lvB, lvA, pct, motPct);
+  const finalEl=document.getElementById('finalAiText');
+  typeEffect(finalEl, finalText, 15);
+
+  const diff=lvA-lvB;
+  document.getElementById('finalMsg').textContent=
+    diff>0?`✨ Emosimu naik dari "${state.emotionBeforeName}" menjadi "${state.emotionAfterName}" — perubahan nyata yang kamu ciptakan sendiri!`:
+    diff===0?`💛 Emosimu stabil. Konsistensi adalah fondasi dari semua kemajuan.`:
+    `😌 Perjalanan ini menguras energi, dan kamu tetap menyelesaikannya. Itu luar biasa.`;
+
+  const tips={
+    cemas:'💡 Lain kali rasa cemas datang, ingat: kamu sudah pernah menghadapinya dan berhasil. Gunakan teknik pernapasan dan mulai dari langkah kecil.',
+    bingung:'💡 Kebingungan yang kamu hadapi hari ini adalah proses membangun pemahaman. Jangan berhenti bertanya dan mencoba.',
+    biasa:'💡 Kondisi netralmu adalah modal berharga. Tambahkan satu alasan personal untuk belajar matematika, dan saksikan semangat itu tumbuh.',
+    pede:'💡 Kepercayaan dirimu adalah aset. Gunakan untuk mendorong dirimu lebih jauh dan membantu orang-orang di sekitarmu.'
+  };
+  document.getElementById('finalTip').innerHTML=tips[state.emotionPath]||tips.biasa;
+
+  const tagLabels={cemas:'😰 Jalur Cemas',bingung:'😕 Jalur Bingung',biasa:'😐 Jalur Netral',pede:'🙂 Jalur Percaya Diri'};
+  document.getElementById('tagPath').textContent=tagLabels[state.emotionPath]||'';
+}
+
+function generateFinalMessage(path, lvB, lvA, quizPct, motPct){
+  const diff=lvA-lvB;
+  const name=state.emotionBeforeName||'cemas';
+  const nameAfter=state.emotionAfterName||'lebih baik';
+  const quizMsg=quizPct>=80?'berhasil menjawab soal dengan sangat baik':quizPct>=50?'menunjukkan usaha yang sungguh-sungguh dalam latihan soal':'memilih untuk tetap mencoba meskipun soalnya terasa sulit';
+
+  const templates={
+    cemas: [
+      `Aku ingin kamu tahu sesuatu yang penting: hari ini, kamu memilih untuk tidak menyerah pada rasa cemas itu.`,
+      diff>0?`Kamu datang dengan emosi "${name}", dan sekarang kamu merasa "${nameAfter}". Itu bukan kebetulan — itu hasil dari keberanian dan usahamu.`:`Meskipun perjalanan hari ini tidak mudah, kamu tetap menyelesaikannya. Dan itu jauh lebih berarti dari sekadar nilai.`,
+      `Dalam latihan soal, kamu ${quizMsg} — sebuah bukti nyata bahwa kecemasan tidak mendefinisikan kemampuanmu.`,
+      `Motivasimu hari ini mencapai ${motPct}% — ${motPct>=60?'tanda yang kuat bahwa di dalam dirimu ada semangat yang sedang tumbuh':'dan itu adalah titik awal yang valid untuk berkembang'}.`,
+      `Ingat ini: setiap kali rasa cemas datang lagi, kamu sekarang tahu — kamu sudah pernah menghadapinya. Dan kamu berhasil. 💙`,
+    ],
+    bingung: [
+      `Kebingungan yang kamu rasakan tadi bukan tanda kelemahan — itu tanda bahwa kamu sedang aktif berpikir dan mencari pemahaman.`,
+      diff>0?`Perjalananmu dari "${name}" ke "${nameAfter}" menunjukkan bahwa proses ini membantumu menemukan lebih banyak kejelasan.`:`Mungkin kebingunganmu belum sepenuhnya hilang — dan itu normal. Pemahaman yang dalam butuh waktu untuk terbentuk.`,
+      `Kamu ${quizMsg}. Setiap soal yang kamu coba, sekecil apapun, membangun jaringan pemahaman di dalam otakmu.`,
+      `Dengan motivasi ${motPct}%, ${motPct>=60?'terlihat bahwa rasa ingin tahumu masih hidup dan aktif':'ada benih motivasi yang bisa kita sirami bersama-sama'}.`,
+      `Terus bertanya. Terus mencoba. Kebingungan hari ini adalah pemahaman esok hari. 💡`,
+    ],
+    biasa: [
+      `Kondisi netral yang kamu bawa hari ini ternyata menyimpan potensi yang lebih besar dari yang kamu bayangkan.`,
+      diff>0?`Dari "${name}" kamu bergerak menuju "${nameAfter}" — bahkan dari titik yang terasa biasa, ada ruang untuk bertumbuh.`:`Kamu mempertahankan kondisi stabilmu sepanjang sesi — dan konsistensi seperti ini adalah fondasi dari semua pencapaian besar.`,
+      `Dalam soal matematika, kamu ${quizMsg}. Bayangkan hasilnya jika energi penuh kamu curahkan.`,
+      `Motivasimu ${motPct}% — ${motPct>=60?'ada percikan yang siap menyala jika kamu menemukan alasan yang lebih personal':'dan menemukan alasan personal itu bisa mengubah segalanya'}.`,
+      `Kondisi netral bukan batas — itu titik awal. Dan hari ini kamu sudah mengambil satu langkah dari sana. ✨`,
+    ],
+    pede: [
+      `Kepercayaan dirimu hari ini bukan hadiah — itu buah dari usaha dan pembelajaran yang sudah kamu lakukan sebelumnya.`,
+      diff>0?`Kamu sudah percaya diri, dan setelah sesi ini kamu merasa "${nameAfter}" — terus tumbuh dari kekuatan ke kekuatan yang lebih besar.`:`Kepercayaan dirimu terjaga sepanjang sesi. Itu bukan hal yang mudah, dan itu mencerminkan karakter yang kuat.`,
+      `Dalam latihan, kamu ${quizMsg}. ${quizPct>=80?'Ini level yang solid — sekarang tantangan berikutnya adalah soal yang lebih kompleks.':'Ada ruang untuk berkembang lebih, dan kamu punya modal untuk itu.'}`,
+      `Motivasimu ${motPct}% — ${motPct>=70?'tingkat yang menunjukkan kamu benar-benar ingin terus berkembang, bukan hanya puas di tempat':'motivasi yang bisa terus kamu bangun dengan menemukan tantangan baru'}.`,
+      `Potensimu belum ada batasnya. Gunakan kepercayaan diri ini untuk mendorong lebih jauh — dan jangan lupa berbagi semangatmu dengan yang lain. 🚀`,
+    ],
+  };
+  return (templates[path]||templates.biasa).join('\n\n');
+}
+
+// ══════════════════════════════════════════════════════
+// RESTART
+// ══════════════════════════════════════════════════════
+function restartAll(){
+  Object.assign(state,{emotionBefore:null,emotionBeforeName:null,emotionPath:null,emotionAfter:null,emotionAfterName:null,thoughts:[],quizCorrect:0,quizTotal:0,quizLevel:1,surveyAnswers:{},currentPage:0});
+  document.querySelectorAll('.emotion-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('emotionFeedback').style.display='none';
+  document.getElementById('reflectionFeedback').style.display='none';
+  goPage(0);
+}
+
+// INIT
+updateNav();
+</script>
+</body>
+</html>
